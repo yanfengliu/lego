@@ -28,7 +28,7 @@ The versioned `BrickDocument` part-and-connection graph is the pipeline's truth;
 - `tools/booklet/`: the `npm run booklet` harness; its `answer-key/` module reads the official model. An `eslint.config.js` rule stops product code (`packages/*/src`, `apps/*/src`) from importing `tools/booklet` or naming `output/official-model`.
 - `recipes/`: the local booklet PDF, ignored and never committed.
 
-Files and functions stay focused: under 500 lines, 1000 at most. A worktree under `.claude/worktrees/` has no `node_modules` or `recipes/`; Node and `npx` find the main checkout's by walking up, and a probe must do the same ([local-rules](policies/local-rules.md#probes-and-measurement)).
+Files and functions stay focused: under 500 lines, 1000 at most. Probes must locate `node_modules` and `recipes/` in the primary checkout by walking up ([local-rules](policies/local-rules.md#probes-and-measurement)).
 
 ## Evidence and artifacts
 
