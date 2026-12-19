@@ -76,4 +76,4 @@ Node 24 (`.nvmrc`), npm 11, Python 3 as `python`, Playwright Chromium; commands:
 
 ## Conventions
 
-Task-run evidence goes only to ignored `var/runs/`, `var/state/`, `output/` and Playwright's `test-results/`; `docs/START.md` says what goes where.
+Task-run evidence goes only to ignored `var/runs/`, `var/state/`, `output/` and Playwright's `test-results/`; `docs/START.md` says what goes where. For cheap read-only lookups (and slicing 65–120 KB `docs/design/` files), use `.agents/skills/scout/SKILL.md`.
