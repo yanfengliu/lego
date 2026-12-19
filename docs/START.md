@@ -11,7 +11,6 @@ The versioned `BrickDocument` part-and-connection graph is the pipeline's truth;
 ## Where the measured position lives
 
 - [`docs/design/building-system.md`](design/building-system.md) holds the measured position of the booklet build and the ordered work still missing. Read it before choosing booklet work or claiming progress.
-- [`docs/devlog/summary.md`](devlog/summary.md) is history, newest first, not status.
 - `npm run booklet` scores the booklet build per printed step against the official model: reads the booklet, aligns each step, measures catalog coverage, and replays the official poses through the brick kernel. Rows go to ignored `output/booklet/`, checked against committed [`status/booklet-baseline.json`](../status/booklet-baseline.json). It also writes the player's data to `output/booklet/player/<set>/`. Inputs come from the set's entry in `tools/player/sets.ts` (`npm run booklet -- --set <id>`), overridden by `BOOKLET_PDF`, `BOOKLET_LXFML`, `BOOKLET_OFFICIAL_LDRAW` and `BOOKLET_OUT`. Frames come from the catalog; `BOOKLET_LDRAW_FRAMES` feeds only an opt-in registry check.
 - `node scripts/identify-booklet.mjs` identifies every part callout by closed-set matching against the booklet's inventory, no model call, and scores Steps 1-50 against tracked truth labels. `LEGO_BOOKLET_PDF` overrides the booklet; results go to ignored `output/booklet/identify.json`.
 - Run numbers live in ignored `output/`; a claimed improvement names the number it moved.
@@ -55,8 +54,8 @@ Each is stated once, where the link points.
 - The booklet is ordinary input; the official model is the scoring reference product code never reads ([The booklet and the reference](policies/local-rules.md#the-booklet-and-the-reference)).
 - Build the measurable intermediate first; a change with no number attached is not progress ([Probes and measurement](policies/local-rules.md#probes-and-measurement)).
 - Look at every picture at its native resolution, and drive the real UI ([Looking](policies/local-rules.md#looking)).
-- Ask models closed questions; per-image classification is a one-shot call, and delegated read-only lookups use the `scout` agent ([Models and subagents](policies/local-rules.md#models-and-subagents)).
-- Review runs before a substantial or high-risk milestone merges, sized to risk, with a focused re-review once fixes invalidate it; a devlog summary line is at most 300 characters ([Review, devlog and docs](policies/local-rules.md#review-devlog-and-docs)).
+- Ask models closed questions; per-image classification is a one-shot call ([Models and subagents](policies/local-rules.md#models-and-subagents)).
+- Review runs before a substantial or high-risk milestone merges, sized to risk, with a focused re-review once fixes invalidate it ([Review, devlog and docs](policies/local-rules.md#review-devlog-and-docs)).
 - Model output is untrusted; user documents change only by explicit command or previewed acceptance (`AGENTS.md`, Invariants).
 
 ## Read only when changing that system
@@ -64,7 +63,7 @@ Each is stated once, where the link points.
 - Product, domain, trust or authority contracts (`BrickDocument`, `BuildProgram`, compiled patches, validation, model consent, persistence, interchange, automation hooks): [`docs/design/spec.md`](design/spec.md).
 - Run evidence, replay, candidate lineage, backtracking, typed refusals, evaluation, promotion, physical feedback: [`docs/design/learning-system.md`](design/learning-system.md).
 - A part or the catalog: [`docs/design/part-model.md`](design/part-model.md), then [`docs/runbooks/part-visual-admission.md`](runbooks/part-visual-admission.md).
-- Booklet work, next steps, or a progress claim: [`docs/design/building-system.md`](design/building-system.md), then [`docs/runbooks/real-build.md`](runbooks/real-build.md).
+- Booklet work, next steps, or a progress claim: [`docs/design/building-system.md`](design/building-system.md).
 - A trust boundary (broker, provider, consent, signing, persistence, model boundary): [`docs/design/threat-model.md`](design/threat-model.md).
 - A dependency, geometry source or licence: [`docs/dependency-data-bom.md`](dependency-data-bom.md), plus generated [`docs/bundled-geometry-notices.md`](bundled-geometry-notices.md) and [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 - A gate or lesson: [`docs/learning/lessons-evidence.md`](learning/lessons-evidence.md) and [`docs/learning/gate-proofs.md`](learning/gate-proofs.md).

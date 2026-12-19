@@ -6,7 +6,7 @@ A build player for LEGO set 21066 (owner, 2026-09-24): `npm start` plays the bui
 
 Not a manual brick editor (the old one at `/editor.html` was deleted in milestone 2b; its reading pipeline stayed), BrickLink Studio clone, general mesh editor, complete official-parts catalog, or promise of physical stability, clutch or instructions, and not merged with `3d-maker` just because both render 3D.
 
-Session start: read `docs/START.md` and this repo's rules in `docs/policies/local-rules.md`; read a design doc only when the task changes its system. Claim a feature, command, validator or harness exists only once live files and a run prove it. No status in this file: history is `docs/devlog/summary.md`, the measured position `docs/design/building-system.md`.
+Session start: read `docs/START.md` and this repo's rules in `docs/policies/local-rules.md`; read a design doc only when the task changes its system. Claim a feature, command, validator or harness exists only once live files and a run prove it. No status in this file: the measured position lives in `docs/design/building-system.md`.
 
 <!-- FLEET-CANON:BEGIN sha=870b9c6be9bd generated from ../fleet/FLEET.md by `npm run sync-canon` — do not edit inside this block; this repo's own rules go in docs/policies/local-rules.md -->
 ## Fleet constitution
@@ -76,4 +76,4 @@ Node 24 (`.nvmrc`), npm 11, Python 3 as `python`, Playwright Chromium; commands:
 
 ## Conventions
 
-Task-run evidence goes only to ignored `var/runs/`, `var/state/`, `output/` and Playwright's `test-results/`; `docs/START.md` says what goes where. For cheap read-only lookups (and slicing 65–120 KB `docs/design/` files), use `.agents/skills/scout/SKILL.md`.
+Task-run evidence goes only to ignored `var/runs/`, `var/state/`, `output/` and Playwright's `test-results/`; `docs/START.md` says what goes where.

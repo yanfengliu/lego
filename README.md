@@ -54,6 +54,5 @@ A dependency change also needs `npm run audit` and `npm run audit:runtime`.
 - [docs/policies/local-rules.md](docs/policies/local-rules.md) — this repository's local rules, including the product's scope.
 - [docs/design/](docs/design/) — product spec, learning system, part model, building-system assessment and threat model.
 - [docs/work/](docs/work/) — plans and review rounds, one folder per unit of work.
-- [docs/devlog/](docs/devlog/) — dated history of behaviour-changing sessions.
 
 The app owns brick-specific semantics. The sibling `3d-maker` repository is a separate procedural-asset studio; generic experiment, lineage and evaluation interfaces may be shared only after both prove the same need.

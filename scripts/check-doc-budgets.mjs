@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -12,8 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
  * measured the file, so nothing caught it. This gate is that measurement.
  *
  * Bound: this checks exactly the items below — three whole-file byte
- * ceilings (`FILE_BUDGETS`) and one per-line character ceiling on every
- * entry line of `docs/devlog/summary.md` (`evaluateDevlogBudget`). It says
+ * ceilings (`FILE_BUDGETS`). It says
  * nothing about any other file's size, and nothing about whether these
  * files' *content* is accurate — only length.
  *
@@ -52,20 +51,6 @@ export const FILE_BUDGETS = [
   },
 ];
 
-/**
- * `docs/devlog/summary.md` is a growing, newest-first log. Every entry line
- * (one behaviour-changing session per line, linked to its full history in
- * `docs/devlog/detailed/`) is checked, with no exemption by date: from
- * 2026-07-09 (the earliest entry) through 2026-09-23, 76 of the file's 118
- * lines ran past this limit, the longest at 4,763 characters, because the
- * line restated content its own linked detailed entry already carried in
- * full. Trimmed 2026-09-23 to the index form this gate now enforces
- * unconditionally; older entries were grandfathered by date until that trim
- * landed, never before or after.
- */
-export const DEVLOG_PATH = "docs/devlog/summary.md";
-export const DEVLOG_LINE_LIMIT = 300;
-
 /** Pure: does an already-measured byte size fit its budget? Returns 0 or 1 failure message. */
 export function evaluateFileBudget({ path, sizeBytes, limitBytes, reason }) {
   if (sizeBytes <= limitBytes) return [];
@@ -74,28 +59,6 @@ export function evaluateFileBudget({ path, sizeBytes, limitBytes, reason }) {
       `bytes. Budget exists because ${reason} Trim prose, move detail into a linked doc, or delete ` +
       `stale content — do not raise the limit to make this pass.`,
   ];
-}
-
-/**
- * Pure: given the devlog's raw text, finds entry lines longer than
- * `lineLimit` characters. Non-entry lines (the heading, the intro paragraph,
- * blanks) are never checked. No line is exempt by date.
- */
-export function evaluateDevlogBudget(
-  text,
-  { path = DEVLOG_PATH, lineLimit = DEVLOG_LINE_LIMIT } = {},
-) {
-  const failures = [];
-  text.split(/\r?\n/).forEach((line, index) => {
-    if (!line.startsWith("- ")) return;
-    if (line.length <= lineLimit) return;
-    failures.push(
-      `${path}:${index + 1} is ${line.length} characters, over the ${lineLimit}-character budget. ` +
-        `Budget exists so the devlog stays a scannable index, not a second copy of the detailed ` +
-        `history. Shorten the line to its densest form and move detail into docs/devlog/detailed/.`,
-    );
-  });
-  return failures;
 }
 
 /** Real I/O against `repoRoot`: measures every budgeted file and reports pass/fail. */
@@ -113,13 +76,6 @@ export function main({ repoRoot = REPO_ROOT } = {}) {
     }
   }
 
-  try {
-    const text = readFileSync(resolve(repoRoot, DEVLOG_PATH), "utf8");
-    failures.push(...evaluateDevlogBudget(text));
-  } catch {
-    failures.push(`${DEVLOG_PATH}: expected but missing.`);
-  }
-
   if (failures.length > 0) {
     console.error(
       `Doc budget check failed (${failures.length}):\n\n` +
@@ -128,8 +84,7 @@ export function main({ repoRoot = REPO_ROOT } = {}) {
     return { exitCode: 1, failures };
   }
   console.log(
-    `Doc budget check passed: ${FILE_BUDGETS.map((budget) => budget.path).join(", ")} within budget; ` +
-      `every ${DEVLOG_PATH} entry is within ${DEVLOG_LINE_LIMIT} characters.`,
+    `Doc budget check passed: ${FILE_BUDGETS.map((budget) => budget.path).join(", ")} within budget.`,
   );
   return { exitCode: 0, failures };
 }

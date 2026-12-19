@@ -73,6 +73,66 @@ export default tseslint.config(
     },
   },
   {
+    files: [
+      "packages/protocol/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+      "packages/brick-kernel/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+      "packages/catalog/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "react",
+              message: "Domain packages (protocol, brick-kernel, catalog) must not import React.",
+            },
+            {
+              name: "react-dom",
+              message:
+                "Domain packages (protocol, brick-kernel, catalog) must not import react-dom.",
+            },
+            {
+              name: "three",
+              message:
+                "Domain packages (protocol, brick-kernel, catalog) must not import Three.js.",
+            },
+            {
+              name: "openai",
+              message:
+                "Domain packages (protocol, brick-kernel, catalog) must not import provider SDKs.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["three/*"],
+              message:
+                "Domain packages (protocol, brick-kernel, catalog) must not import Three.js subpaths.",
+            },
+            {
+              group: ["@anthropic-ai/*"],
+              message:
+                "Domain packages (protocol, brick-kernel, catalog) must not import Anthropic SDKs.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-globals": [
+        "error",
+        {
+          name: "window",
+          message:
+            "Domain packages (protocol, brick-kernel, catalog) must not depend on DOM globals.",
+        },
+        {
+          name: "document",
+          message:
+            "Domain packages (protocol, brick-kernel, catalog) must not depend on DOM globals.",
+        },
+      ],
+    },
+  },
+  {
     // The answer-key guard. LEGO's official model of the set scores the booklet
     // harness (tools/booklet); a product that could read it could no longer be
     // scored by it. So product code may not load anything under tools/booklet
